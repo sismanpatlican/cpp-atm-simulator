@@ -1,0 +1,63 @@
+#include <iostream>
+using namespace std;
+
+int main() {
+
+    int secim;
+    double bakiye = 1000;
+    double miktar;
+
+    do {
+        cout << "\n===== ATM SISTEMI =====" << endl;
+        cout << "1. Bakiye Goruntule" << endl;
+        cout << "2. Para Yatir" << endl;
+        cout << "3. Para Cek" << endl;
+        cout << "4. Cikis" << endl;
+
+        cout << "\nSeciminiz: ";
+        cin >> secim;
+
+        switch (secim) {
+
+        case 1:
+            cout << "Bakiyeniz: " << bakiye << " TL" << endl;
+            break;
+
+        case 2:
+            cout << "Yatirmak istediginiz miktar: ";
+            cin >> miktar;
+
+            if (miktar > 0) {
+                bakiye += miktar;
+                cout << "Para yatirildi!" << endl;
+            }
+            else {
+                cout << "Gecersiz miktar!" << endl;
+            }
+            break;
+
+        case 3:
+            cout << "Cekmek istediginiz miktar: ";
+            cin >> miktar;
+
+            if (miktar > 0 && miktar <= bakiye) {
+                bakiye -= miktar;
+                cout << "Para cekildi!" << endl;
+            }
+            else {
+                cout << "Yetersiz bakiye veya gecersiz miktar!" << endl;
+            }
+            break;
+
+        case 4:
+            cout << "Cikis yapiliyor..." << endl;
+            break;
+
+        default:
+            cout << "Gecersiz secim!" << endl;
+        }
+
+    } while (secim != 4);
+
+    return 0;
+}
